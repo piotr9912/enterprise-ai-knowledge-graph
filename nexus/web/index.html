@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Nexus · Graf powiązań</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap row">
+      <b
+        ><svg width="34" height="34" viewBox="0 0 34 34">
+          <path
+            fill="none"
+            stroke="#61e2cd"
+            stroke-width="2"
+            d="M6 24 16 6l12 18H6l11-6 11 6M16 6l1 12"
+          />
+          <g fill="#9cf6df">
+            <circle cx="6" cy="24" r="4" />
+            <circle cx="16" cy="6" r="4" />
+            <circle cx="28" cy="24" r="4" />
+            <circle cx="17" cy="18" r="3" />
+          </g></svg
+        >Nexus</b
+      ><span>Financial Knowledge Graph</span
+      ><small>● &nbsp; Analiza lokalna</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row heading">
+      <div>
+        <div class="eyebrow">ANALIZA PŁATNOŚCI</div>
+        <h1>Graf powiązań</h1>
+      </div>
+      <div class="row">
+        <a href="/example.json" download="nexus-demo.json">Pobierz przykład</a
+        ><button id="open">Wczytaj JSON</button
+        ><input id="file" type="file" hidden accept=".json" /><button
+          id="save"
+          class="primary"
+        >
+          Eksportuj raport ↓
+        </button>
+      </div>
+    </div>
+    <section class="map">
+      <div class="row top">
+        <strong id="dataset">Dane fikcyjne</strong><span id="counts"></span
+        ><button id="reset">Wróć do demo</button>
+      </div>
+      <div class="scroll">
+        <svg
+          id="graph"
+          role="group"
+          aria-label="Graf. Kliknij węzeł, aby zobaczyć jego powiązania."
+        ></svg>
+      </div>
+      <div class="row hint">
+        <b>● &nbsp; Wybrane powiązanie</b><span>● &nbsp; Pozostałe</span
+        ><span>Kliknij węzeł, aby prześledzić jego relacje.</span>
+      </div>
+    </section>
+    <div class="row tabs">
+      <button data-mode="shared">Wspólne rachunki</button
+      ><button data-mode="balances">Różnice płatności</button
+      ><button data-mode="path">Znajdź ścieżkę</button
+      ><button data-mode="question">Zapytaj graf</button>
+    </div>
+    <div class="columns">
+      <section class="pane">
+        <h2>Analiza powiązań</h2>
+        <div id="pair">
+          <label>Od<select id="start"></select></label
+          ><label>Do<select id="end"></select></label>
+        </div>
+        <form>
+          <input
+            id="q"
+            aria-label="Pytanie"
+            maxlength="350"
+            placeholder="Co łączy Lumen Studio i Delta Office?"
+          /><button id="go" class="primary">Analizuj</button>
+        </form>
+        <label class="opt"
+          ><input type="checkbox" id="ai" /> Dodaj podsumowanie AI · lokalna
+          Ollama</label
+        >
+        <p id="status" role="status"></p>
+        <div id="notes"></div>
+        <div id="draft"></div>
+      </section>
+      <section class="pane">
+        <div class="row heading2">
+          <h2>Ścieżka dowodowa</h2>
+          <strong id="qty"></strong>
+        </div>
+        <div id="evidence"></div>
+      </section>
+    </div>
+    <footer>
+      Przykład edukacyjny · Kwoty w pliku JSON są podane w najmniejszych
+      jednostkach waluty. Każda strzałka odpowiada jednemu wpisowi źródłowemu.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>
